@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Aradhya 💖</title>
+
+<style>
+*{
+  font-family:'Poppins',sans-serif;
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd1dc,#ffb6c1);
+  overflow:hidden;
+  transition:background 0.8s;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* Card */
+.container{
+  background:#fff;
+  padding:30px;
+  border-radius:25px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  position:relative;
+  animation:pop 1s ease;
+}
+@keyframes pop{
+  from{transform:scale(0.5);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  transition:transform 0.3s, opacity 0.5s;
+}
+
+button:hover{transform:scale(1.1);}
+
+.yes{background:#ff4d6d;color:#fff;}
+.no{background:#ccc;position:absolute;}
+
+.hidden{display:none;}
+
+.panda{
+  font-size:65px;
+  animation:bounce 2.5s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+/* Confetti */
+.confetti span{
+  position:fixed;
+  font-size:22px;
+  animation:fall 5s linear forwards;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="love.mp3" loop></audio>
+
+<div class="container">
+
+  <!-- 404 -->
+  <div id="error">
+    <div class="panda">🐼</div>
+    <h1>404</h1>
+    <p>Page Not Found</p>
+    <button onclick="start()">Refresh 🔄</button>
+  </div>
+
+  <!-- Valentine -->
+  <div id="val" class="hidden">
+    <div class="panda" id="emoji">💔</div>
+    <h2>Will You Be My Cutu Aruuu Always, Aradhya? 💖</h2>
+
+    <div style="margin-top:25px;">
+      <button class="yes" id="yes">YES 💕</button>
+      <button class="no" id="no">NO 😈</button>
+    </div>
+
+    <p id="msg" class="hidden"></p>
+  </div>
+
+</div>
+
+<script>
+/* floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+
+const noBtn=document.getElementById("no");
+const emoji=document.getElementById("emoji");
+let noCount=0;
+
+/* start */
+function start(){
+  document.getElementById("error").classList.add("hidden");
+  document.getElementById("val").classList.remove("hidden");
+  document.getElementById("music").play();
+  centerNo();
+}
+
+function centerNo(){
+  noBtn.style.left="50%";
+  noBtn.style.top="70%";
+  noBtn.style.transform="translateX(-50%)";
+}
+
+/* NO = CHAOS */
+noBtn.onmouseenter=()=>{
+  noCount++;
+  noBtn.style.left=Math.random()*90+"vw";
+  noBtn.style.top=Math.random()*90+"vh";
+
+  document.body.style.background=
+    `linear-gradient(135deg,
+    hsl(${Math.random()*360},80%,85%),
+    hsl(${Math.random()*360},80%,75%))`;
+
+  if(noCount>=2){emoji.textContent="😭";}
+};
+
+/* YES */
+document.getElementById("yes").onclick=()=>{
+  const m=document.getElementById("msg");
+  m.innerHTML=`
+  💖<br><br>
+  By clicking YES you agree to:<br><br>
+  • Be My Cutu Forever<br>
+  • Sorry For That Betu But I'm All Yours Darling <br>
+  • You Are All I Care About<br><br>
+  YAYYYYYYYYYYYYYYY !!!!!!!!!!! 🚀<br><br>
+  <b>THANKSSSSS FOR BEINGGGG MY CUTUUUUUUUUUUUUUU</b> 🥹❤️
+  `;
+  m.classList.remove("hidden");
+
+  setTimeout(()=>{
+    document.getElementById("yes").style.opacity="0";
+    noBtn.style.opacity="0";
+  },1000);
+
+  confetti();
+};
+
+/* confetti */
+function confetti(){
+  for(let i=0;i<80;i++){
+    const s=document.createElement("span");
+    s.textContent="🎉";
+    s.className="confetti";
+    s.style.left=Math.random()*100+"vw";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
